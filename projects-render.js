@@ -71,6 +71,7 @@
       "</div>" +
       "<h3>" + esc(p.title) + "</h3>" +
       "<p>" + esc(p.description) + "</p>" +
+      (p.outcome ? '<p class="card-outcome"><i class="fas fa-circle-check"></i> ' + esc(p.outcome) + "</p>" : "") +
       '<div class="work-tags">' +
       (p.tags || []).map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") +
       "</div>" +

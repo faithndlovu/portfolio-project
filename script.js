@@ -434,6 +434,16 @@
       update();
     })();
 
+    // ===== "HIRE ME" LINKS: pre-fill the contact form's subject =====
+    document.querySelectorAll("a[data-subject]").forEach(function (link) {
+      link.addEventListener("click", function () {
+        const subject = document.querySelector('#contact-form input[name="subject"]');
+        if (subject) subject.value = link.getAttribute("data-subject");
+        const message = document.querySelector('#contact-form textarea[name="message"]');
+        if (message) setTimeout(function () { message.focus({ preventScroll: true }); }, 600);
+      });
+    });
+
     // ===== CONTACT FORM (submits to Formspree) =====
     const form = document.getElementById("contact-form");
     if (form) {
