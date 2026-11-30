@@ -144,6 +144,20 @@ window.PROJECTS = [
     code: "https://github.com/faithndlovu/student-learning-app",
   },
   {
+    title: "Habitual",
+    type: "Personal project",
+    kicker: "Frontend · Vanilla JavaScript",
+    categories: ["web"],
+    description:
+      "A daily habit tracker with a dashboard, smart streaks that skip rest days, a calendar heatmap, analytics, weekly goals, reminders and CSV/JSON export. Built with no frameworks or dependencies.",
+    tags: ["JavaScript", "HTML", "CSS", "localStorage", "Accessibility", "Node test runner"],
+    image: "images/habitual.jpg",
+    imageAlt: "Habitual dashboard showing today's habits, streaks and a 7-day chart",
+    outcome: "Live, with the streak and analytics logic covered by 24 unit tests.",
+    live: "https://habitual-tracker.vercel.app/",
+    code: "https://github.com/faithndlovu/habit-tracker",
+  },
+  {
     title: "E-Learning Platform",
     type: "Personal project",
     kicker: "Backend & API · Architecture",
