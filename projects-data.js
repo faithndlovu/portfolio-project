@@ -72,6 +72,21 @@ window.PROJECTS = [
     featured: true,
   },
   {
+    title: "FAYORA Beauty Studio",
+    type: "Personal project",
+    kicker: "Full Stack · React + Laravel",
+    categories: ["web", "backend", "fullstack"],
+    description:
+      "A booking system for a hair and beauty studio: customers book online or via WhatsApp, and staff manage appointments, a stylist calendar, services, gallery, reviews and customers from an admin dashboard.",
+    tags: ["React 19", "Vite", "Tailwind CSS", "Laravel 13", "Sanctum", "MySQL", "PHPUnit"],
+    image: "images/fayora-beauty.jpg",
+    imageAlt: "FAYORA Beauty Studio website home page",
+    outcome: "Live, with an availability engine that blocks double-bookings, covered by PHPUnit tests.",
+    live: "https://fayora-beauty-studio.vercel.app/",
+    code: "https://github.com/faithndlovu/fayora-beauty-studio",
+    featured: true,
+  },
+  {
     title: "Savanna Grill",
     type: "Personal project",
     kicker: "Full Stack · Website",
@@ -84,7 +99,6 @@ window.PROJECTS = [
     outcome: "Live, with online table reservations and an admin area for managing bookings and the menu.",
     live: "https://restaurant-seven-pi-10.vercel.app",
     code: "https://github.com/faithndlovu/restaurant",
-    featured: true,
   },
   {
     title: "TaskFlow",
