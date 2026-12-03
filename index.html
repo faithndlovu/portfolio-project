@@ -48,13 +48,19 @@
       rel="stylesheet"
     />
 
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" />
     <link rel="stylesheet" href="styles/portfolio.css" />
+    <link rel="stylesheet" href="styles/home.css" />
     <script src="projects-data.js"></script>
     <script src="projects-render.js"></script>
     <script src="script.js"></script>
   </head>
 
-  <body>
+  <body class="rf-home">
     <!-- NAVIGATION -->
     <header class="site-header">
       <div class="container">
@@ -71,9 +77,7 @@
             <li><a href="#experience" data-nav="experience">Experience</a></li>
             <li><a href="#contact" data-nav="contact">Contact</a></li>
             <li class="nav-cv-item">
-              <a href="documents/faith-lubelihle-ndlovu-cv.pdf" class="nav-cv" download
-                ><i class="fas fa-download"></i> CV</a
-              >
+              <a href="#contact" class="nav-cv">Hire Me <i class="fas fa-arrow-up"></i></a>
             </li>
           </ul>
 
@@ -98,233 +102,183 @@
 
     <main>
       <!-- 01 · HERO -->
-      <section class="hero" id="top">
-        <div class="starfield" aria-hidden="true"></div>
-        <div class="container hero-layout">
+      <section class="rf-hero" id="top">
+        <div class="rf-wrap rf-hero-grid">
           <div class="hero-copy">
-            <p class="hero-hello">Hi, I'm Faith Ndlovu.</p>
-            <h1 class="hero-title">
-              I build digital products
-              <span class="gradient-text">that solve real problems.</span>
-            </h1>
-            <p class="hero-tagline">
-              Software Developer specialising in web and mobile application
-              development. I turn ideas and business requirements into
-              functional, user-friendly software.
-            </p>
+            <div class="rf-badge hero-badge">
+              <span class="rf-ping"><span></span><span></span></span>
+              Available for opportunities
+            </div>
+            <p class="hero-hello">Hello, I'm</p>
+            <h1 class="hero-title rf-display">Faith <span class="rf-gold">Ndlovu</span></h1>
 
-            <ul class="hero-pills" aria-label="Specialisms">
-              <li><i class="fas fa-layer-group"></i> Full-Stack Development</li>
-              <li><i class="fas fa-mobile-screen-button"></i> Mobile Development</li>
-              <li><i class="fas fa-gears"></i> Software Engineering</li>
-            </ul>
+            <div class="hero-pressure rf-pressure" data-pressure="DEVELOPER" aria-hidden="true"></div>
+
+            <p class="hero-tagline">
+              A <span class="rf-hl">Software Developer</span> from Harare, Zimbabwe,
+              building web and mobile applications with PHP, Laravel, React and
+              Flutter. I turn ideas and business requirements into functional,
+              user-friendly software.
+            </p>
 
             <div class="hero-buttons">
-              <a href="work.html" class="btn btn-branding"
-                >Explore My Projects <i class="fas fa-arrow-right ms-2"></i
+              <a href="#contact" class="rf-btn rf-btn-gold" data-subject="Job opportunity"
+                >Hire Me <i class="fas fa-arrow-up rf-arrow"></i
               ></a>
-              <a href="mailto:nfaithlubelihle@gmail.com" class="btn btn-branding-outline"
-                ><i class="fas fa-envelope me-2"></i>Email me</a
-              >
-              <a
-                href="documents/faith-lubelihle-ndlovu-cv.pdf"
-                class="btn btn-branding-outline"
-                download
-                ><i class="fas fa-download me-2"></i>Download CV</a
-              >
+              <a href="#projects" class="rf-btn rf-btn-ghost">View Projects</a>
+              <a href="documents/faith-lubelihle-ndlovu-cv.pdf" class="rf-btn rf-btn-ghost" download
+                >Download CV <i class="fas fa-download rf-down"></i
+              ></a>
             </div>
 
-            <p class="hero-meta">
-              <span><i class="fas fa-location-dot"></i> Harare, Zimbabwe</span>
-              <span class="hero-meta-sep" aria-hidden="true">·</span>
-              <span class="hero-available"><span class="status-dot"></span> Available for opportunities</span>
-              <span class="hero-meta-sep" aria-hidden="true">·</span>
+            <div class="hero-meta rf-find">
+              <span class="rf-find-label">FIND ME ON</span>
               <a href="https://github.com/faithndlovu" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-              <a href="https://www.linkedin.com/in/faith-lubelihle-ndlovu-0a189824b" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-            </p>
+              <a href="https://www.linkedin.com/in/faith-lubelihle-ndlovu-0a189824b" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+              <a href="https://wa.me/263784968456" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+              <a href="mailto:nfaithlubelihle@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+            </div>
           </div>
 
           <div class="hero-visual">
-            <div class="portrait-card">
-              <img src="images/faith-portrait.jpg" alt="Portrait of Faith Ndlovu" width="448" height="560" fetchpriority="high" />
-            </div>
-            <div class="portrait-badge pb-1">
-              <span class="pb-icon"><i class="fas fa-chalkboard-user"></i></span>
-              <span><strong>PHP tutor</strong><small>I teach what I build</small></span>
-            </div>
-            <div class="portrait-badge pb-2">
-              <span class="pb-icon"><i class="fas fa-code-branch"></i></span>
-              <span><strong>Idea → delivery</strong><small>Build · test · ship</small></span>
+            <div class="rf-card-glow" aria-hidden="true"></div>
+            <div class="rf-window hero-window">
+              <div class="rf-window-bar">
+                <span class="rf-dots"><i></i><i></i><i></i></span>
+                <span class="rf-mono rf-dim">nfaithlubelihle@gmail.com</span>
+              </div>
+              <div class="rf-profile">
+                <span class="rf-avatar"><img src="images/faith-portrait.jpg" alt="Portrait of Faith Ndlovu" width="80" height="80" fetchpriority="high" /></span>
+                <div>
+                  <h2 class="rf-profile-name">Faith Ndlovu</h2>
+                  <p class="rf-profile-role">Software Developer</p>
+                  <p class="rf-profile-loc"><i class="fas fa-location-dot"></i> Harare, Zimbabwe</p>
+                </div>
+              </div>
+              <pre class="rf-code" aria-label="Profile summary written as code"><code><span class="c-dim">// about-me.json</span><span class="rf-caret"></span>
+<span class="c-p">{</span>
+  <span class="c-k">"role"</span><span class="c-p">: </span><span class="c-g">"Software Developer"</span><span class="c-p">,</span>
+  <span class="c-k">"frontend"</span><span class="c-p">: </span><span class="c-s">"React · Tailwind CSS"</span><span class="c-p">,</span>
+  <span class="c-k">"backend"</span><span class="c-p">: </span><span class="c-s">"PHP · Laravel · Node.js"</span><span class="c-p">,</span>
+  <span class="c-k">"mobile"</span><span class="c-p">: </span><span class="c-s">"Flutter · React Native"</span><span class="c-p">,</span>
+  <span class="c-k">"database"</span><span class="c-p">: </span><span class="c-s">"MySQL · SQLite · PostgreSQL"</span><span class="c-p">,</span>
+  <span class="c-k">"teaching"</span><span class="c-p">: </span><span class="c-s">"PHP lessons"</span><span class="c-p">,</span>
+  <span class="c-k">"status"</span><span class="c-p">: </span><span class="c-g">"open to work"</span>
+<span class="c-p">}</span></code></pre>
             </div>
           </div>
         </div>
-
-        <a href="#about" class="scroll-down" aria-label="Scroll to About">
-          <i class="fas fa-arrow-down"></i>
-        </a>
       </section>
 
       <!-- 02 · ABOUT -->
-      <section class="home-section" id="about">
-        <div class="container">
-          <div class="section-heading reveal">
-            <p class="eyebrow">About Me</p>
-            <h2>From idea to <span class="gradient-text">working product</span></h2>
-          </div>
-
-          <div class="row g-5 align-items-center">
-            <div class="col-lg-6 reveal">
-              <div class="about-text">
-                <p class="lead-text">
-                  I'm a Software Developer based in Harare, Zimbabwe, with a
-                  National Diploma in Information Technology from Bulawayo
-                  Polytechnic.
-                </p>
-                <p>
-                  I enjoy building web and mobile applications that solve
-                  practical problems. My experience spans full-stack development,
-                  mobile application development, database design, API
-                  integration and software testing.
-                </p>
-                <p>
-                  Through my professional experience, I've developed the ability
-                  to work with different teams, understand user requirements and
-                  take features from development through to delivery.
-                </p>
-                <p>
-                  I'm continuously learning, exploring new technologies and
-                  building projects that challenge me to become a better
-                  developer.
-                </p>
-                <a href="#contact" class="btn btn-branding mt-2"
-                  >Let's talk <i class="fas fa-arrow-right ms-2"></i
-                ></a>
-              </div>
+      <section class="rf-section" id="about">
+        <div class="rf-wrap rf-about-grid">
+          <div class="reveal">
+            <span class="rf-line" aria-hidden="true"></span>
+            <h2 class="rf-display">About <span class="rf-gold">Me</span></h2>
+            <p class="rf-text">
+              I'm a Software Developer based in Harare, Zimbabwe, with a National
+              Diploma in Information Technology from Bulawayo Polytechnic. I enjoy
+              building <span class="rf-hl">web and mobile applications</span> that
+              solve practical problems.
+            </p>
+            <p class="rf-text">
+              My experience spans <span class="rf-hl">full-stack development</span>,
+              mobile development, database design, API integration and software
+              testing. I work with different teams, understand what users need,
+              and take features from development through to delivery.
+            </p>
+            <div class="rf-btn-row">
+              <a href="#contact" class="rf-btn rf-btn-gold">Let's Talk <i class="fas fa-arrow-up rf-arrow"></i></a>
+              <a href="documents/faith-lubelihle-ndlovu-cv.pdf" class="rf-btn rf-btn-ghost" download
+                >Download CV <i class="fas fa-download rf-down"></i
+              ></a>
             </div>
 
-            <div class="col-lg-6">
-              <div class="row g-3" data-stagger>
-                <div class="col-sm-6">
-                  <div class="highlight-card spotlight">
-                    <span class="hl-icon"><i class="fas fa-briefcase"></i></span>
-                    <h3>Current role</h3>
-                    <p>Software Developer Assistant at Triplepower Engineering, placed with client companies.</p>
-                  </div>
-                </div>
-                <div class="col-sm-6">
-                  <div class="highlight-card spotlight">
-                    <span class="hl-icon"><i class="fas fa-graduation-cap"></i></span>
-                    <h3>Education</h3>
-                    <p>National Diploma in Information Technology, Bulawayo Polytechnic (2025).</p>
-                  </div>
-                </div>
-                <div class="col-sm-6">
-                  <div class="highlight-card spotlight">
-                    <span class="hl-icon"><i class="fas fa-chalkboard-user"></i></span>
-                    <h3>Teaching</h3>
-                    <p>I teach PHP lessons, which keeps my fundamentals sharp and my explanations clear.</p>
-                  </div>
-                </div>
-                <div class="col-sm-6">
-                  <div class="highlight-card spotlight">
-                    <span class="hl-icon"><i class="fas fa-lightbulb"></i></span>
-                    <h3>How I work</h3>
-                    <p>Understand the business problem, build in small steps, test thoroughly, then deliver.</p>
-                  </div>
-                </div>
-              </div>
+            <div class="rf-stats" data-stagger>
+              <div><strong><span data-count="7">7</span></strong><small>Live apps deployed</small></div>
+              <div><strong><span data-count="5">5</span></strong><small>Technical case studies</small></div>
+              <div><strong><span data-count="3">3</span></strong><small>Platforms: web, mobile &amp; API</small></div>
+              <div><strong><span data-count="500">500</span>+</strong><small>Devices supported at NUST</small></div>
             </div>
           </div>
 
-          <div class="stats-grid mt-5" data-stagger>
-            <div class="stat-card spotlight">
-              <div class="stat-number"><span data-count="7">7</span></div>
-              <div class="stat-label">Live apps deployed</div>
+          <div class="rf-about-side">
+            <div class="rf-glow" aria-hidden="true"></div>
+            <div class="rf-glass tilt-card reveal rf-pad">
+              <p class="rf-label">WHAT I DO</p>
+              <ul class="rf-interests">
+                <li><span>Full-stack web apps</span></li>
+                <li><span>Mobile apps</span></li>
+                <li><span>Database design</span></li>
+                <li><span>API integration</span></li>
+                <li><span>Software testing</span></li>
+                <li><span>Teaching PHP</span></li>
+              </ul>
             </div>
-            <div class="stat-card spotlight">
-              <div class="stat-number"><span data-count="5">5</span></div>
-              <div class="stat-label">Technical case studies</div>
-            </div>
-            <div class="stat-card spotlight">
-              <div class="stat-number"><span data-count="3">3</span></div>
-              <div class="stat-label">Platforms: web, mobile &amp; API</div>
-            </div>
-            <div class="stat-card spotlight">
-              <div class="stat-number"><span data-count="500">500</span>+</div>
-              <div class="stat-label">Devices supported at NUST</div>
+            <div class="rf-stack-grid" data-stagger>
+              <div class="rf-glass tilt-card rf-stack">
+                <i class="fas fa-briefcase"></i>
+                <h3>Current role</h3>
+                <p class="rf-mono">Triplepower Engineering</p>
+              </div>
+              <div class="rf-glass tilt-card rf-stack">
+                <i class="fas fa-graduation-cap"></i>
+                <h3>Education</h3>
+                <p class="rf-mono">ND in IT · 2025</p>
+              </div>
+              <div class="rf-glass tilt-card rf-stack">
+                <i class="fas fa-chalkboard-user"></i>
+                <h3>Teaching</h3>
+                <p class="rf-mono">PHP tutor</p>
+              </div>
+              <div class="rf-glass tilt-card rf-stack">
+                <i class="fas fa-lightbulb"></i>
+                <h3>How I work</h3>
+                <p class="rf-mono">plan · build · test · ship</p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 03 · FEATURED PROJECTS -->
-      <section class="home-section projects-band" id="projects">
-        <div class="starfield" aria-hidden="true"></div>
-        <div class="container">
-          <div class="section-heading reveal">
-            <p class="eyebrow">Projects</p>
-            <h2>Featured <span class="gradient-text">Projects</span></h2>
-            <p>
-              Products I have designed, built, tested and deployed. Try the live
-              demos, read the code, or see how I approached each one.
-            </p>
+      <!-- 03 · SKILLS -->
+      <section class="rf-section" id="skills">
+        <div class="rf-glow rf-glow-center" aria-hidden="true"></div>
+        <div class="rf-wrap">
+          <div class="rf-head-center">
+            <p class="rf-eyebrow">My Tech Stack</p>
+            <h2 class="rf-display">Skills</h2>
           </div>
 
-          <div class="row g-4" id="featured-grid" data-stagger>
+          <div class="rf-skills-grid">
+            <div class="reveal">
+              <div class="rf-tabs" role="tablist" aria-label="Skill groups"></div>
+              <div class="rf-skill-rows" id="skill-rows" aria-live="polite"></div>
+              <p class="rf-note">Numbers show how many of the projects on this site use each one.</p>
+            </div>
+            <div class="rf-tiles" id="skill-tiles"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 · PROJECTS -->
+      <section class="rf-section" id="projects">
+        <div class="rf-blob rf-blob-l" aria-hidden="true"></div>
+        <div class="rf-blob rf-blob-r" aria-hidden="true"></div>
+        <div class="rf-wrap">
+          <div class="rf-head-center">
+            <h2 class="rf-projects-title"><span>Projects</span></h2>
+          </div>
+
+          <div class="rf-project-list" id="featured-grid">
 <!-- FEATURED:START -->
-<div class="col-lg-4 col-md-6 project-col" data-category="web backend fullstack"><div class="work-card spotlight featured-card"><div class="work-image"><span class="image-badge"><span class="status-dot"></span> Live</span><img src="images/faithflow.png" alt="FaithFlow Point of Sale sign-in screen" loading="lazy" /></div><div class="work-card-body"><div class="card-meta"><span class="card-kicker">Full Stack · Web App</span><span class="card-type">Personal project</span></div><h3>FaithFlow POS</h3><p>A point-of-sale and inventory system for running a store: sales, stock, purchase orders, expenses and reporting, with separate access for admins, managers, cashiers and stock controllers.</p><p class="card-outcome"><i class="fas fa-circle-check"></i> Deployed and live, with a demo account for each of the four roles so anyone can try it.</p><div class="work-tags"><span>React</span><span>Node.js</span><span>Express</span><span>SQLite</span><span>Tailwind CSS</span><span>JWT</span></div><div class="card-actions"><a href="https://faithflow-pos.vercel.app/" class="btn btn-branding btn-sm-pill" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square"></i> Live Demo</a><a href="case-studies.html#faithflow" class="btn btn-branding-outline btn-sm-pill"><i class="fas fa-book-open"></i> Case Study</a></div></div></div></div><div class="col-lg-4 col-md-6 project-col" data-category="mobile backend fullstack"><div class="work-card spotlight featured-card"><div class="work-image phone-stage"><span class="image-badge"><span class="status-dot"></span> Live</span><div class="phone-device"><span class="phone-notch"></span><img src="images/fayora-phone.jpg" alt="FAYORA Finance Tracker sign-in screen on a phone" loading="lazy" /></div></div><div class="work-card-body"><div class="card-meta"><span class="card-kicker">Mobile · Full Stack</span><span class="card-type">Personal project</span></div><h3>FAYORA Finance Tracker</h3><p>A mobile app for managing income, expenses, monthly budgets and savings goals, with separate totals for each currency, including ZiG and pula.</p><p class="card-outcome"><i class="fas fa-circle-check"></i> Live on the web, with the finance calculations covered by automated tests.</p><div class="work-tags"><span>React Native</span><span>Expo</span><span>TypeScript</span><span>Node.js</span><span>Express</span><span>SQLite</span></div><div class="card-actions"><a href="https://personal-finance-tracker-mobile.vercel.app" class="btn btn-branding btn-sm-pill" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square"></i> Live Demo</a><a href="https://github.com/faithndlovu/personal-finance-tracker" class="btn btn-branding-outline btn-sm-pill" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a><a href="case-studies.html#fayora" class="btn btn-branding-outline btn-sm-pill"><i class="fas fa-book-open"></i> Case Study</a></div></div></div></div><div class="col-lg-4 col-md-6 project-col" data-category="web backend fullstack"><div class="work-card spotlight featured-card"><div class="work-image"><span class="image-badge"><span class="status-dot"></span> Live</span><img src="images/fayora-beauty.jpg" alt="FAYORA Beauty Studio website home page" loading="lazy" /></div><div class="work-card-body"><div class="card-meta"><span class="card-kicker">Full Stack · React + Laravel</span><span class="card-type">Personal project</span></div><h3>FAYORA Beauty Studio</h3><p>A booking system for a hair and beauty studio: customers book online or via WhatsApp, and staff manage appointments, a stylist calendar, services, gallery, reviews and customers from an admin dashboard.</p><p class="card-outcome"><i class="fas fa-circle-check"></i> Live, with an availability engine that blocks double-bookings, covered by PHPUnit tests.</p><div class="work-tags"><span>React 19</span><span>Vite</span><span>Tailwind CSS</span><span>Laravel 13</span><span>Sanctum</span><span>MySQL</span><span>PHPUnit</span></div><div class="card-actions"><a href="https://fayora-beauty-studio.vercel.app/" class="btn btn-branding btn-sm-pill" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square"></i> Live Demo</a><a href="https://github.com/faithndlovu/fayora-beauty-studio" class="btn btn-branding-outline btn-sm-pill" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div></div></div></div>
+<article class="rf-project reveal"><span class="rf-project-orb"></span><div class="rf-project-grid"><div class="rf-project-left"><div class="rf-shot work-image"><img src="images/faithflow.png" alt="FaithFlow Point of Sale sign-in screen" loading="lazy" /><span class="rf-shot-fade"></span><span class="rf-shot-url">faithflow-pos.vercel.app</span><span class="rf-shot-status"><span></span>Live</span><a class="rf-shot-open" href="https://faithflow-pos.vercel.app/" target="_blank" rel="noopener" aria-label="Open FaithFlow POS"><i class="fas fa-arrow-up"></i></a></div><div class="rf-tech"><div class="rf-tech-head"><div><p class="rf-mono-label">BUILT WITH</p><p class="rf-tech-title">Technologies Used</p></div><span class="rf-tech-icon">&lt;/&gt;</span></div><div class="rf-chips"><span>React</span><span>Node.js</span><span>Express</span><span>SQLite</span><span>Tailwind CSS</span><span>JWT</span></div></div></div><div class="rf-project-info"><div class="rf-project-meta"><span class="rf-mono-label">01</span><span class="rf-rule"></span><span class="rf-project-kicker">Full Stack · Web App</span><span class="rf-project-type">Personal project</span></div><h3>FaithFlow POS<span class="rf-gold">.</span></h3><div class="rf-divider"></div><div class="rf-details"><div class="rf-detail"><p class="rf-detail-head"><span class="rf-mono-label">01</span><span class="rf-rule rf-rule-sm"></span><span>Overview</span></p><p>A point-of-sale and inventory system for running a store: sales, stock, purchase orders, expenses and reporting, with separate access for admins, managers, cashiers and stock controllers.</p></div><div class="rf-detail"><p class="rf-detail-head"><span class="rf-mono-label">02</span><span class="rf-rule rf-rule-sm"></span><span>Outcome</span></p><p>Deployed and live, with a demo account for each of the four roles so anyone can try it.</p></div></div><div class="rf-project-links"><a class="rf-btn rf-btn-ghost" href="case-studies.html#faithflow"><i class="fas fa-book-open"></i> Case Study</a><a class="rf-btn rf-btn-gold" href="https://faithflow-pos.vercel.app/" target="_blank" rel="noopener">Live Demo <i class="fas fa-arrow-up rf-arrow"></i></a></div></div></div><span class="rf-project-line"></span></article><article class="rf-project reveal"><span class="rf-project-orb"></span><div class="rf-project-grid"><div class="rf-project-left"><div class="rf-shot work-image rf-shot-phone"><img src="images/fayora-phone.jpg" alt="FAYORA Finance Tracker sign-in screen on a phone" loading="lazy" /><span class="rf-shot-fade"></span><span class="rf-shot-url">personal-finance-tracker-mobile.vercel.app</span><span class="rf-shot-status"><span></span>Live</span><a class="rf-shot-open" href="https://personal-finance-tracker-mobile.vercel.app" target="_blank" rel="noopener" aria-label="Open FAYORA Finance Tracker"><i class="fas fa-arrow-up"></i></a></div><div class="rf-tech"><div class="rf-tech-head"><div><p class="rf-mono-label">BUILT WITH</p><p class="rf-tech-title">Technologies Used</p></div><span class="rf-tech-icon">&lt;/&gt;</span></div><div class="rf-chips"><span>React Native</span><span>Expo</span><span>TypeScript</span><span>Node.js</span><span>Express</span><span>SQLite</span></div></div></div><div class="rf-project-info"><div class="rf-project-meta"><span class="rf-mono-label">02</span><span class="rf-rule"></span><span class="rf-project-kicker">Mobile · Full Stack</span><span class="rf-project-type">Personal project</span></div><h3>FAYORA Finance Tracker<span class="rf-gold">.</span></h3><div class="rf-divider"></div><div class="rf-details"><div class="rf-detail"><p class="rf-detail-head"><span class="rf-mono-label">01</span><span class="rf-rule rf-rule-sm"></span><span>Overview</span></p><p>A mobile app for managing income, expenses, monthly budgets and savings goals, with separate totals for each currency, including ZiG and pula.</p></div><div class="rf-detail"><p class="rf-detail-head"><span class="rf-mono-label">02</span><span class="rf-rule rf-rule-sm"></span><span>Outcome</span></p><p>Live on the web, with the finance calculations covered by automated tests.</p></div></div><div class="rf-project-links"><a class="rf-btn rf-btn-ghost" href="https://github.com/faithndlovu/personal-finance-tracker" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub <i class="fas fa-arrow-up rf-arrow"></i></a><a class="rf-btn rf-btn-ghost" href="case-studies.html#fayora"><i class="fas fa-book-open"></i> Case Study</a><a class="rf-btn rf-btn-gold" href="https://personal-finance-tracker-mobile.vercel.app" target="_blank" rel="noopener">Live Demo <i class="fas fa-arrow-up rf-arrow"></i></a></div></div></div><span class="rf-project-line"></span></article><article class="rf-project reveal"><span class="rf-project-orb"></span><div class="rf-project-grid"><div class="rf-project-left"><div class="rf-shot work-image"><img src="images/fayora-beauty.jpg" alt="FAYORA Beauty Studio website home page" loading="lazy" /><span class="rf-shot-fade"></span><span class="rf-shot-url">fayora-beauty-studio.vercel.app</span><span class="rf-shot-status"><span></span>Live</span><a class="rf-shot-open" href="https://fayora-beauty-studio.vercel.app/" target="_blank" rel="noopener" aria-label="Open FAYORA Beauty Studio"><i class="fas fa-arrow-up"></i></a></div><div class="rf-tech"><div class="rf-tech-head"><div><p class="rf-mono-label">BUILT WITH</p><p class="rf-tech-title">Technologies Used</p></div><span class="rf-tech-icon">&lt;/&gt;</span></div><div class="rf-chips"><span>React 19</span><span>Vite</span><span>Tailwind CSS</span><span>Laravel 13</span><span>Sanctum</span><span>MySQL</span><span>PHPUnit</span></div></div></div><div class="rf-project-info"><div class="rf-project-meta"><span class="rf-mono-label">03</span><span class="rf-rule"></span><span class="rf-project-kicker">Full Stack · React + Laravel</span><span class="rf-project-type">Personal project</span></div><h3>FAYORA Beauty Studio<span class="rf-gold">.</span></h3><div class="rf-divider"></div><div class="rf-details"><div class="rf-detail"><p class="rf-detail-head"><span class="rf-mono-label">01</span><span class="rf-rule rf-rule-sm"></span><span>Overview</span></p><p>A booking system for a hair and beauty studio: customers book online or via WhatsApp, and staff manage appointments, a stylist calendar, services, gallery, reviews and customers from an admin dashboard.</p></div><div class="rf-detail"><p class="rf-detail-head"><span class="rf-mono-label">02</span><span class="rf-rule rf-rule-sm"></span><span>Outcome</span></p><p>Live, with an availability engine that blocks double-bookings, covered by PHPUnit tests.</p></div></div><div class="rf-project-links"><a class="rf-btn rf-btn-ghost" href="https://github.com/faithndlovu/fayora-beauty-studio" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub <i class="fas fa-arrow-up rf-arrow"></i></a><a class="rf-btn rf-btn-gold" href="https://fayora-beauty-studio.vercel.app/" target="_blank" rel="noopener">Live Demo <i class="fas fa-arrow-up rf-arrow"></i></a></div></div></div><span class="rf-project-line"></span></article>
 <!-- FEATURED:END -->
           </div>
 
-
-          <div class="text-center mt-5 reveal">
-            <a href="work.html" class="btn btn-branding-outline">
-              Explore All Projects <i class="fas fa-arrow-right ms-2"></i>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- 04 · SKILLS -->
-      <section class="home-section" id="skills">
-        <div class="container">
-          <div class="section-heading reveal">
-            <p class="eyebrow">Skills</p>
-            <h2>What I <span class="gradient-text">work with</span></h2>
-            <p>Grouped by what I use them for, and all used in the projects on this site.</p>
-          </div>
-
-          <div class="skills-grid" data-stagger>
-            <div class="skill-card spotlight">
-              <h3><span class="skill-icon"><i class="fas fa-display"></i></span> Frontend Development</h3>
-              <div class="skill-chips">
-                <span>JavaScript</span><span>React</span><span>HTML5</span><span>CSS3</span><span>Tailwind CSS</span>
-              </div>
-            </div>
-            <div class="skill-card spotlight">
-              <h3><span class="skill-icon"><i class="fas fa-server"></i></span> Backend Development</h3>
-              <div class="skill-chips">
-                <span>PHP</span><span>Laravel</span><span>Node.js</span><span>Express</span><span>REST APIs</span>
-              </div>
-            </div>
-            <div class="skill-card spotlight">
-              <h3><span class="skill-icon"><i class="fas fa-mobile-screen-button"></i></span> Mobile Development</h3>
-              <div class="skill-chips">
-                <span>Flutter</span><span>Dart</span><span>React Native</span><span>Expo</span>
-              </div>
-            </div>
-            <div class="skill-card spotlight">
-              <h3><span class="skill-icon"><i class="fas fa-database"></i></span> Databases &amp; Tools</h3>
-              <div class="skill-chips">
-                <span>MySQL</span><span>SQLite</span><span>PostgreSQL</span><span>Git</span><span>GitHub</span><span>Postman</span>
-              </div>
-            </div>
-            <div class="skill-card spotlight">
-              <h3><span class="skill-icon"><i class="fas fa-gears"></i></span> Software Engineering</h3>
-              <div class="skill-chips">
-                <span>Testing</span><span>Debugging</span><span>Database Design</span><span>API Integration</span>
-              </div>
-            </div>
+          <div class="rf-center">
+            <a href="work.html" class="rf-btn rf-btn-ghost">See all projects <i class="fas fa-arrow-right"></i></a>
           </div>
         </div>
       </section>
@@ -446,130 +400,116 @@
         </div>
       </section>
 
-      <!-- 07 · HIRE ME -->
-      <section class="home-section" id="services">
-        <div class="container">
-          <div class="section-heading reveal">
-            <p class="eyebrow">Hire Me</p>
-            <h2>How I can <span class="gradient-text">help you</span></h2>
-            <p>Available for full-time roles, freelance projects and private lessons.</p>
-          </div>
-
-          <div class="row g-4" data-stagger>
-            <div class="col-lg-3 col-md-6">
-              <div class="service-card spotlight">
-                <span class="service-icon"><i class="fas fa-globe"></i></span>
-                <h3>Websites</h3>
-                <p>Fast, responsive websites for businesses, organisations and personal brands that look good on every phone.</p>
-                <a href="#contact" class="project-link" data-subject="Website enquiry">Ask about a website <i class="fas fa-arrow-right"></i></a>
-              </div>
-            </div>
-            <div class="col-lg-3 col-md-6">
-              <div class="service-card spotlight">
-                <span class="service-icon"><i class="fas fa-laptop-code"></i></span>
-                <h3>Web applications</h3>
-                <p>Systems with logins, roles, databases and dashboards, such as point-of-sale, booking and management tools.</p>
-                <a href="#contact" class="project-link" data-subject="Web application enquiry">Discuss a system <i class="fas fa-arrow-right"></i></a>
-              </div>
-            </div>
-            <div class="col-lg-3 col-md-6">
-              <div class="service-card spotlight">
-                <span class="service-icon"><i class="fas fa-mobile-screen-button"></i></span>
-                <h3>Mobile apps</h3>
-                <p>Cross-platform apps with Flutter or React Native, connected to a secure backend API.</p>
-                <a href="#contact" class="project-link" data-subject="Mobile app enquiry">Plan an app <i class="fas fa-arrow-right"></i></a>
-              </div>
-            </div>
-            <div class="col-lg-3 col-md-6">
-              <div class="service-card spotlight">
-                <span class="service-icon"><i class="fab fa-php"></i></span>
-                <h3>PHP lessons</h3>
-                <p>Patient, hands-on PHP lessons, from the basics to building database-driven web pages.</p>
-                <a href="#contact" class="project-link" data-subject="PHP lessons enquiry">Book a lesson <i class="fas fa-arrow-right"></i></a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 08 · CONTACT -->
-      <section class="home-section" id="contact">
-        <div class="container">
-          <div class="cta-panel reveal">
-            <p class="eyebrow">Contact</p>
-            <h2>Looking for a developer who <span class="gradient-text">delivers?</span></h2>
-            <p>
-              I'm open to Junior Software Developer, Frontend, Full-Stack and
-              Mobile App Developer roles, as well as freelance projects. The
-              quickest way to reach me is email.
+      <!-- 07 · CONTACT -->
+      <section class="rf-section" id="contact">
+        <div class="rf-wrap">
+          <div class="rf-head-center">
+            <p class="rf-pill"><i class="fas fa-paper-plane"></i> Get in touch</p>
+            <h2 class="rf-display">Let's Build Something <span class="rf-gold">Great.</span></h2>
+            <p class="rf-sub">
+              Open to Junior Software Developer, Frontend, Full-Stack and Mobile
+              roles, freelance projects and PHP lessons.
             </p>
-            <div class="cta-buttons">
-              <a href="mailto:nfaithlubelihle@gmail.com" class="btn btn-branding btn-lg-cta"
-                ><i class="fas fa-envelope me-2"></i>nfaithlubelihle@gmail.com</a
-              >
-              <a href="https://wa.me/263784968456" target="_blank" rel="noopener" class="btn btn-branding-outline btn-lg-cta"
-                ><i class="fab fa-whatsapp me-2"></i>WhatsApp</a
-              >
-              <a href="https://www.linkedin.com/in/faith-lubelihle-ndlovu-0a189824b" target="_blank" rel="noopener" class="btn btn-branding-outline btn-lg-cta"
-                ><i class="fab fa-linkedin me-2"></i>LinkedIn</a
-              >
-              <a href="https://github.com/faithndlovu" target="_blank" rel="noopener" class="btn btn-branding-outline btn-lg-cta"
-                ><i class="fab fa-github me-2"></i>GitHub</a
-              >
-            </div>
           </div>
 
-          <div class="contact-form-wrapper reveal">
-            <h2>Or send a message</h2>
-            <p class="form-subtitle">I'll get back to you as soon as I can.</p>
-            <form
-              id="contact-form"
-              action="https://formspree.io/f/mzdqrybz"
-              method="POST"
-            >
-              <div class="row g-3">
-                <div class="col-sm-6">
-                  <input type="text" name="name" class="form-control-custom" placeholder="Your Name" aria-label="Your name" required />
-                </div>
-                <div class="col-sm-6">
-                  <input type="email" name="email" class="form-control-custom" placeholder="Your Email" aria-label="Your email" required />
+          <div class="rf-contact-grid">
+            <div class="rf-contact-side">
+              <div class="rf-glass rf-talk reveal">
+                <span class="rf-icon-tile"><i class="fas fa-comments"></i></span>
+                <h3>Let's talk about your project</h3>
+                <p>
+                  Websites, web applications with logins and dashboards, mobile
+                  apps, or hands-on PHP lessons. Tell me what you need and I'll
+                  get back to you as soon as I can.
+                </p>
+                <div class="rf-talk-status"><span class="rf-live-dot"></span> Available for new opportunities</div>
+              </div>
+
+              <div class="rf-contact-items" data-stagger>
+                <a class="rf-contact-item" href="mailto:nfaithlubelihle@gmail.com">
+                  <span class="rf-ci-icon"><i class="fas fa-envelope"></i></span>
+                  <span class="rf-ci-text"><small>Email</small><strong>nfaithlubelihle@gmail.com</strong></span>
+                  <i class="fas fa-arrow-up rf-ci-arrow"></i>
+                </a>
+                <a class="rf-contact-item" href="https://wa.me/263784968456" target="_blank" rel="noopener">
+                  <span class="rf-ci-icon"><i class="fab fa-whatsapp"></i></span>
+                  <span class="rf-ci-text"><small>WhatsApp</small><strong>Chat with me</strong></span>
+                  <i class="fas fa-arrow-up rf-ci-arrow"></i>
+                </a>
+                <div class="rf-contact-item">
+                  <span class="rf-ci-icon"><i class="fas fa-location-dot"></i></span>
+                  <span class="rf-ci-text"><small>Location</small><strong>Harare, Zimbabwe</strong></span>
                 </div>
               </div>
-              <input type="text" name="subject" class="form-control-custom" placeholder="Subject" aria-label="Subject" />
-              <input type="text" name="_gotcha" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
-              <textarea name="message" class="form-control-custom" placeholder="Your Message" aria-label="Your message" required></textarea>
-              <button type="submit" class="btn btn-branding w-100">
-                Send Message
-              </button>
-              <p id="form-status" class="form-status" role="status"></p>
-            </form>
+
+              <div class="rf-glass rf-connect reveal">
+                <div>
+                  <strong>Connect With Me</strong>
+                  <small>Find me on these platforms</small>
+                </div>
+                <div class="rf-socials">
+                  <a href="https://github.com/faithndlovu" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                  <a href="https://www.linkedin.com/in/faith-lubelihle-ndlovu-0a189824b" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                  <a href="https://wa.me/263784968456" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="rf-glass rf-form-card reveal">
+              <div class="rf-form-head">
+                <span class="rf-icon-tile"><i class="fas fa-pen-nib"></i></span>
+                <div>
+                  <p class="rf-label">SEND A MESSAGE</p>
+                  <p class="rf-form-sub">Fill in the form and I'll reply by email.</p>
+                </div>
+              </div>
+              <form id="contact-form" action="https://formspree.io/f/mzdqrybz" method="POST">
+                <div class="rf-form-row">
+                  <label>
+                    <span>Your Name</span>
+                    <input type="text" name="name" class="rf-input" placeholder="Jane Doe" required />
+                  </label>
+                  <label>
+                    <span>Email Address</span>
+                    <input type="email" name="email" class="rf-input" placeholder="you@example.com" required />
+                  </label>
+                </div>
+                <label>
+                  <span>What is it about?</span>
+                  <select name="subject" class="rf-input">
+                    <option value="">Select a topic</option>
+                    <option>Job opportunity</option>
+                    <option>Website enquiry</option>
+                    <option>Web application enquiry</option>
+                    <option>Mobile app enquiry</option>
+                    <option>PHP lessons enquiry</option>
+                    <option>Something else</option>
+                  </select>
+                </label>
+                <input type="text" name="_gotcha" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+                <label>
+                  <span>Message</span>
+                  <textarea name="message" class="rf-input" rows="5" placeholder="Tell me about the role or project…" required></textarea>
+                </label>
+                <div class="rf-form-actions">
+                  <button type="submit" class="rf-btn rf-btn-gold">Send Message <i class="fas fa-paper-plane"></i></button>
+                  <a href="https://wa.me/263784968456" target="_blank" rel="noopener" class="rf-btn rf-btn-outline" id="wa-send"
+                    ><i class="fab fa-whatsapp"></i> Send on WhatsApp</a
+                  >
+                </div>
+                <p id="form-status" class="form-status" role="status"></p>
+              </form>
+            </div>
           </div>
         </div>
+
+        <div class="rf-pressure rf-pressure-big" data-pressure="FAITH NDLOVU" aria-hidden="true"></div>
       </section>
     </main>
 
     <!-- FOOTER -->
-    <footer class="container">
-      <div class="social-links d-flex justify-content-center mb-4">
-        <a href="https://github.com/faithndlovu" target="_blank" rel="noopener" aria-label="GitHub">
-          <i class="fab fa-github"></i>
-        </a>
-        <a
-          href="https://www.linkedin.com/in/faith-lubelihle-ndlovu-0a189824b"
-          target="_blank"
-          rel="noopener"
-          aria-label="LinkedIn"
-        >
-          <i class="fab fa-linkedin-in"></i>
-        </a>
-        <a href="mailto:nfaithlubelihle@gmail.com" aria-label="Email">
-          <i class="fas fa-envelope"></i>
-        </a>
-      </div>
-
-      <p class="footer-note">
-        Designed &amp; developed by Faith Lubelihle Ndlovu &copy; 2026.
-      </p>
+    <footer class="rf-footer">
+      <p>Designed &amp; built by <span class="rf-gold">Faith Lubelihle Ndlovu</span> &copy; 2026</p>
     </footer>
   </body>
 </html>

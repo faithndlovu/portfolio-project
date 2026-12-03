@@ -89,12 +89,58 @@
     '<span class="project-link"><i class="fab fa-github"></i> github.com/faithndlovu</span>' +
     "</a></div>";
 
+  // Home page: one large glass panel per featured project
+  function row(p, i) {
+    const num = String(i + 1).padStart(2, "0");
+    const shot = p.image || p.phone;
+    const host = p.live ? p.live.replace(/^https?:\/\//, "").replace(/\/$/, "") : "";
+    const visual = shot
+      ? '<div class="rf-shot work-image' + (p.phone ? " rf-shot-phone" : "") + '">' +
+        '<img src="' + esc(shot) + '" alt="' + esc(p.imageAlt || p.title) + '" loading="lazy" />' +
+        '<span class="rf-shot-fade"></span>' +
+        (host ? '<span class="rf-shot-url">' + esc(host) + "</span>" : "") +
+        '<span class="rf-shot-status"><span></span>' + (p.live ? "Live" : esc(p.note || "Project")) + "</span>" +
+        (p.live
+          ? '<a class="rf-shot-open" href="' + esc(p.live) + '" target="_blank" rel="noopener" aria-label="Open ' + esc(p.title) + '"><i class="fas fa-arrow-up"></i></a>'
+          : "") +
+        "</div>"
+      : media(p);
+    const links = [];
+    if (p.code) links.push('<a class="rf-btn rf-btn-ghost" href="' + esc(p.code) + '" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub <i class="fas fa-arrow-up rf-arrow"></i></a>');
+    if (p.caseStudy) links.push('<a class="rf-btn rf-btn-ghost" href="' + esc(p.caseStudy) + '"><i class="fas fa-book-open"></i> Case Study</a>');
+    if (p.live) links.push('<a class="rf-btn rf-btn-gold" href="' + esc(p.live) + '" target="_blank" rel="noopener">Live Demo <i class="fas fa-arrow-up rf-arrow"></i></a>');
+    return (
+      '<article class="rf-project reveal">' +
+      '<span class="rf-project-orb"></span>' +
+      '<div class="rf-project-grid">' +
+      '<div class="rf-project-left">' + visual +
+      '<div class="rf-tech"><div class="rf-tech-head"><div><p class="rf-mono-label">BUILT WITH</p><p class="rf-tech-title">Technologies Used</p></div>' +
+      '<span class="rf-tech-icon">&lt;/&gt;</span></div>' +
+      '<div class="rf-chips">' + (p.tags || []).map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</div></div>" +
+      "</div>" +
+      '<div class="rf-project-info">' +
+      '<div class="rf-project-meta"><span class="rf-mono-label">' + num + '</span><span class="rf-rule"></span>' +
+      '<span class="rf-project-kicker">' + esc(p.kicker || "") + "</span>" +
+      (p.type ? '<span class="rf-project-type">' + esc(p.type) + "</span>" : "") + "</div>" +
+      "<h3>" + esc(p.title) + '<span class="rf-gold">.</span></h3>' +
+      '<div class="rf-divider"></div>' +
+      '<div class="rf-details">' +
+      '<div class="rf-detail"><p class="rf-detail-head"><span class="rf-mono-label">01</span><span class="rf-rule rf-rule-sm"></span><span>Overview</span></p><p>' + esc(p.description) + "</p></div>" +
+      (p.outcome ? '<div class="rf-detail"><p class="rf-detail-head"><span class="rf-mono-label">02</span><span class="rf-rule rf-rule-sm"></span><span>Outcome</span></p><p>' + esc(p.outcome) + "</p></div>" : "") +
+      "</div>" +
+      '<div class="rf-project-links">' + links.join("") + "</div>" +
+      "</div></div>" +
+      '<span class="rf-project-line"></span>' +
+      "</article>"
+    );
+  }
+
   root.ProjectCards = {
     workGrid: function (projects) {
       return projects.map(card).join("") + moreCard;
     },
     featured: function (projects) {
-      return projects.filter(function (p) { return p.featured; }).slice(0, 3).map(card).join("");
+      return projects.filter(function (p) { return p.featured; }).slice(0, 3).map(row).join("");
     },
   };
 })(typeof window !== "undefined" ? window : globalThis);

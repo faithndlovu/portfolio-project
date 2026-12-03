@@ -4006,3 +4006,35 @@ html {
   background: rgba(21, 24, 29, 0.92);
   border-color: rgba(212, 175, 55, 0.25);
 }
+
+/* Sliding gold pill behind the nav links (added by script.js) */
+@media (min-width: 769px) { .nav-links { position: relative; } }
+.nav-indicator {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  background: rgba(212, 175, 55, 0.1);
+  box-shadow: 0 0 18px rgba(212, 175, 55, 0.12);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), width 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    height 0.3s ease, opacity 0.3s ease;
+}
+.nav-links li { position: relative; z-index: 1; }
+.nav-links.has-indicator li.active a:not(.nav-cv) {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+@media (max-width: 768px) {
+  .nav-indicator { display: none; }
+  .nav-links.has-indicator li.active a:not(.nav-cv) {
+    background: rgba(212, 175, 55, 0.1);
+    border-color: rgba(212, 175, 55, 0.25);
+  }
+}
+.nav-links .nav-cv i { transform: rotate(45deg); transition: transform 0.3s ease; }
+.nav-links .nav-cv:hover i { transform: rotate(45deg) translateY(-3px); }

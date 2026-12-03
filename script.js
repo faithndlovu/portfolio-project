@@ -1,4 +1,4 @@
-// ===== THEME (LIGHT-FIRST, "clean professional") =====
+// ===== THEME (DARK-FIRST, charcoal & gold) =====
 (function () {
   const root = document.documentElement;
   let saved = null;
@@ -6,8 +6,8 @@
     saved = localStorage.getItem("theme");
   } catch (e) {}
 
-  // Light by default; a visitor who switched to dark keeps their choice
-  const initial = saved === "dark" ? "dark" : "light";
+  // Dark by default; a visitor who switched to light keeps their choice
+  const initial = saved === "light" ? "light" : "dark";
   root.setAttribute("data-theme", initial);
 
   function syncIcon(theme) {
@@ -470,8 +470,9 @@
     // ===== "HIRE ME" LINKS: pre-fill the contact form's subject =====
     document.querySelectorAll("a[data-subject]").forEach(function (link) {
       link.addEventListener("click", function () {
-        const subject = document.querySelector('#contact-form input[name="subject"]');
+        const subject = document.querySelector('#contact-form [name="subject"]');
         if (subject) subject.value = link.getAttribute("data-subject");
+        if (subject && subject.tagName === "SELECT" && !subject.value) subject.selectedIndex = 0;
         const message = document.querySelector('#contact-form textarea[name="message"]');
         if (message) setTimeout(function () { message.focus({ preventScroll: true }); }, 600);
       });
@@ -484,7 +485,7 @@
         e.preventDefault();
         const status = document.getElementById("form-status");
         const btn = form.querySelector('button[type="submit"]');
-        const original = btn ? btn.textContent : "";
+        const original = btn ? btn.innerHTML : "";
 
         function showStatus(message, isError) {
           if (!status) return;
@@ -531,7 +532,7 @@
         } finally {
           if (btn) {
             btn.disabled = false;
-            btn.textContent = original;
+            btn.innerHTML = original;
           }
         }
       });
@@ -681,6 +682,282 @@
         },
         { passive: true }
       );
+    }
+  });
+})();
+
+// =========================================================
+// HOME PAGE WIDGETS + NAV PILL
+// Skills tabs, pressure text, tilt cards, code-window typing,
+// WhatsApp send, and the sliding gold pill behind the nav links.
+// =========================================================
+(function () {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = window.matchMedia("(pointer: fine)").matches;
+
+  document.addEventListener("DOMContentLoaded", function () {
+    // ----- Sliding gold pill behind the nav links (desktop) -----
+    const navList = document.getElementById("nav-links");
+    if (navList) {
+      const pill = document.createElement("span");
+      pill.className = "nav-indicator";
+      pill.setAttribute("aria-hidden", "true");
+      navList.prepend(pill);
+      navList.classList.add("has-indicator");
+      let hovering = null;
+      function moveTo(a) {
+        if (!a || window.innerWidth <= 768) { pill.style.opacity = "0"; return; }
+        const l = navList.getBoundingClientRect();
+        const r = a.getBoundingClientRect();
+        pill.style.opacity = "1";
+        pill.style.width = r.width + "px";
+        pill.style.height = r.height + "px";
+        pill.style.transform = "translate(" + (r.left - l.left) + "px," + (r.top - l.top) + "px)";
+      }
+      function activeLink() {
+        return navList.querySelector("li.active > a:not(.nav-cv)");
+      }
+      navList.querySelectorAll("li > a:not(.nav-cv)").forEach(function (a) {
+        a.addEventListener("mouseenter", function () { hovering = a; moveTo(a); });
+      });
+      navList.addEventListener("mouseleave", function () { hovering = null; moveTo(activeLink()); });
+      let raf = 0;
+      function sync() {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(function () { if (!hovering) moveTo(activeLink()); });
+      }
+      window.addEventListener("scroll", sync, { passive: true });
+      window.addEventListener("resize", sync);
+      window.addEventListener("load", sync);
+      sync();
+    }
+
+    // ----- Skills: tabs, rows (counted from projects-data.js) and tiles -----
+    const tabsBox = document.querySelector(".rf-tabs");
+    const rowsBox = document.getElementById("skill-rows");
+    const tilesBox = document.getElementById("skill-tiles");
+    if (tabsBox && rowsBox && tilesBox) {
+      const projects = window.PROJECTS || [];
+      function count(aliases, special) {
+        if (special === "code") return projects.filter(function (p) { return p.code; }).length;
+        if (!aliases || !aliases.length) return null;
+        return projects.filter(function (p) {
+          return (p.tags || []).some(function (t) { return aliases.indexOf(t) !== -1; });
+        }).length;
+      }
+      // [label, icon class, tags that count as using it, special rule]
+      const groups = [
+        ["Frontend", [
+          ["JavaScript", "devicon-javascript-plain", ["JavaScript"]],
+          ["React", "devicon-react-original", ["React", "React 19"]],
+          ["HTML5", "devicon-html5-plain", ["HTML"]],
+          ["CSS3", "devicon-css3-plain", ["CSS"]],
+          ["Tailwind CSS", "devicon-tailwindcss-original", ["Tailwind CSS"]],
+          ["TypeScript", "devicon-typescript-plain", ["TypeScript"]],
+        ]],
+        ["Backend", [
+          ["PHP", "devicon-php-plain", ["PHP", "Laravel", "Laravel 13", "Livewire"]],
+          ["Laravel", "devicon-laravel-original", ["Laravel", "Laravel 13"]],
+          ["Node.js", "devicon-nodejs-plain", ["Node.js"]],
+          ["Express", "devicon-express-original", ["Express", "Express 5"]],
+          ["REST APIs", "fas fa-plug", ["REST API", "API"]],
+        ]],
+        ["Mobile", [
+          ["Flutter", "devicon-flutter-plain", ["Flutter"]],
+          ["Dart", "devicon-dart-plain", ["Dart"]],
+          ["React Native", "devicon-react-original", ["React Native"]],
+          ["Expo", "fas fa-mobile-screen-button", ["Expo"]],
+        ]],
+        ["Databases & Tools", [
+          ["MySQL", "devicon-mysql-plain", ["MySQL"]],
+          ["SQLite", "devicon-sqlite-plain", ["SQLite"]],
+          ["PostgreSQL", "devicon-postgresql-plain", ["PostgreSQL", "Supabase"]],
+          ["Git", "devicon-git-plain", null, "code"],
+          ["GitHub", "devicon-github-original", null, "code"],
+          ["Postman", "devicon-postman-plain", null],
+        ]],
+        ["Engineering", [
+          ["Testing", "fas fa-vial", ["PHPUnit", "Supertest", "Node test runner"]],
+          ["Database Design", "fas fa-diagram-project", ["MySQL", "SQLite", "PostgreSQL", "Supabase"]],
+          ["API Integration", "fas fa-plug", ["REST API", "API", "AI API"]],
+          ["Responsive Design", "fas fa-display", ["Responsive", "Tailwind CSS", "CSS"]],
+        ]],
+      ];
+      const max = Math.max.apply(null, groups.reduce(function (all, g) {
+        return all.concat(g[1].map(function (it) { return count(it[2], it[3]) || 0; }));
+      }, [1]));
+
+      function esc(s) { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+
+      // Tiles: every skill once, tagged with its group
+      const seen = {};
+      let tilesHtml = "";
+      groups.forEach(function (g, gi) {
+        g[1].forEach(function (it) {
+          const key = it[0];
+          if (seen[key]) { seen[key].push(gi); return; }
+          seen[key] = [gi];
+        });
+      });
+      groups.forEach(function (g) {
+        g[1].forEach(function (it) {
+          if (seen[it[0]] === "done") return;
+          tilesHtml += '<div class="rf-tile" data-groups="' + seen[it[0]].join(" ") + '"><i class="' + it[1] + '"></i><span>' + esc(it[0]) + "</span></div>";
+          seen[it[0]] = "done";
+        });
+      });
+      tilesBox.innerHTML = tilesHtml;
+
+      tabsBox.innerHTML = groups.map(function (g, i) {
+        return '<button type="button" class="rf-tab" role="tab" aria-selected="' + (i === 0) + '" data-i="' + i + '">' + esc(g[0]) + "</button>";
+      }).join("");
+
+      function show(i) {
+        tabsBox.querySelectorAll(".rf-tab").forEach(function (b) {
+          b.setAttribute("aria-selected", String(+b.getAttribute("data-i") === i));
+        });
+        rowsBox.innerHTML = groups[i][1].map(function (it, n) {
+          const c = count(it[2], it[3]);
+          const label = c == null ? "—" : c + (c === 1 ? " project" : " projects");
+          const w = c == null ? 0 : Math.max(0.06, c / max);
+          return '<div class="rf-skill-row" style="--i:' + n + '"><div class="rf-skill-top"><strong>' + esc(it[0]) +
+            "</strong><small>" + label + '</small></div><div class="rf-bar"><span style="--w:' + w.toFixed(3) + '"></span></div></div>';
+        }).join("");
+        tilesBox.classList.add("has-focus");
+        tilesBox.querySelectorAll(".rf-tile").forEach(function (t) {
+          t.classList.toggle("is-on", t.getAttribute("data-groups").split(" ").indexOf(String(i)) !== -1);
+        });
+      }
+      tabsBox.addEventListener("click", function (e) {
+        const b = e.target.closest(".rf-tab");
+        if (b) show(+b.getAttribute("data-i"));
+      });
+      // Draw the bars when the section first scrolls into view
+      const skillsSection = document.getElementById("skills");
+      if ("IntersectionObserver" in window && skillsSection && !reduce) {
+        const io = new IntersectionObserver(function (es) {
+          if (es[0].isIntersecting) { show(0); io.disconnect(); }
+        }, { threshold: 0.25 });
+        io.observe(skillsSection);
+      } else {
+        show(0);
+      }
+    }
+
+    // ----- Pressure text: letters swell as the cursor gets close -----
+    document.querySelectorAll("[data-pressure]").forEach(function (box) {
+      const text = box.getAttribute("data-pressure");
+      box.innerHTML = text.split("").map(function (ch) {
+        return "<span>" + (ch === " " ? "&nbsp;" : ch) + "</span>";
+      }).join("");
+      const spans = Array.prototype.slice.call(box.children);
+      function fit() {
+        const w = box.clientWidth - (parseFloat(getComputedStyle(box).paddingLeft) || 0) * 2;
+        const h = box.clientHeight;
+        const big = box.classList.contains("rf-pressure-big");
+        if (big) box.style.height = "";
+        const size = Math.min((big ? box.clientHeight : h) * 1.05, w / (spans.length * 0.62));
+        box.style.fontSize = size + "px";
+        // The big footer word: shrink its box to the letters so there's no empty band
+        if (big) box.style.height = Math.round(size * 1.1) + "px";
+      }
+      fit();
+      window.addEventListener("resize", fit);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+
+      if (reduce || !fine) {
+        spans.forEach(function (s) { s.style.fontVariationSettings = '"wght" 700, "wdth" 100'; });
+        return;
+      }
+      const mouse = { x: 0, y: 0 };
+      const cur = { x: 0, y: 0 };
+      function center() {
+        const r = box.getBoundingClientRect();
+        mouse.x = cur.x = r.left + r.width / 2;
+        mouse.y = cur.y = r.top + r.height / 2;
+      }
+      center();
+      window.addEventListener("pointermove", function (e) { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+      let visible = false;
+      new IntersectionObserver(function (es) {
+        visible = es[0].isIntersecting;
+        if (visible) loop();
+      }).observe(box);
+      function loop() {
+        if (!visible) return;
+        cur.x += (mouse.x - cur.x) / 12;
+        cur.y += (mouse.y - cur.y) / 12;
+        const maxDist = box.getBoundingClientRect().width / 2;
+        spans.forEach(function (s) {
+          const r = s.getBoundingClientRect();
+          const d = Math.hypot(cur.x - (r.left + r.width / 2), cur.y - (r.top + r.height / 2));
+          const t = Math.max(0, 1 - d / maxDist);
+          const wght = Math.round(150 + 750 * t);
+          const wdth = Math.round(40 + 111 * t);
+          s.style.fontVariationSettings = '"wght" ' + wght + ', "wdth" ' + wdth;
+        });
+        requestAnimationFrame(loop);
+      }
+    });
+
+    // ----- Tilt cards -----
+    if (fine && !reduce) {
+      document.querySelectorAll(".tilt-card").forEach(function (card) {
+        card.addEventListener("pointermove", function (e) {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.setProperty("--rx", (-y * 8).toFixed(2) + "deg");
+          card.style.setProperty("--ry", (x * 10).toFixed(2) + "deg");
+        });
+        card.addEventListener("pointerleave", function () {
+          card.style.setProperty("--rx", "0deg");
+          card.style.setProperty("--ry", "0deg");
+        });
+      });
+    }
+
+    // ----- Code window: lines appear one by one after the intro -----
+    const code = document.querySelector(".rf-code code");
+    if (code && !reduce) {
+      const caret = code.querySelector(".rf-caret");
+      if (caret) caret.remove();
+      code.innerHTML = code.innerHTML.split("\n").map(function (line) {
+        return '<span class="code-line">' + line + "</span>";
+      }).join("\n");
+      const lines = code.querySelectorAll(".code-line");
+      function typeLines() {
+        let i = 0;
+        (function next() {
+          if (i >= lines.length) return;
+          lines[i].classList.add("on");
+          if (caret) lines[i].appendChild(caret);
+          i++;
+          setTimeout(next, i === 1 ? 350 : 170);
+        })();
+      }
+      const root = document.documentElement;
+      if (root.classList.contains("intro-play")) setTimeout(typeLines, 900);
+      else {
+        const mo = new MutationObserver(function () {
+          if (root.classList.contains("intro-play")) { mo.disconnect(); setTimeout(typeLines, 1100); }
+        });
+        mo.observe(root, { attributes: true, attributeFilter: ["class"] });
+      }
+    }
+
+    // ----- "Send on WhatsApp": carry the form contents into the chat -----
+    const wa = document.getElementById("wa-send");
+    const form = document.getElementById("contact-form");
+    if (wa && form) {
+      wa.addEventListener("click", function () {
+        const f = function (n) { const el = form.querySelector('[name="' + n + '"]'); return el ? el.value.trim() : ""; };
+        const parts = ["Hi Faith,"];
+        if (f("name")) parts.push("I'm " + f("name") + (f("email") ? " (" + f("email") + ")" : "") + ".");
+        if (f("subject")) parts.push("Topic: " + f("subject") + ".");
+        if (f("message")) parts.push(f("message"));
+        wa.href = "https://wa.me/263784968456?text=" + encodeURIComponent(parts.join(" "));
+      });
     }
   });
 })();
