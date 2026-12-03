@@ -86,6 +86,7 @@
         window.addEventListener("load", function () {
           setTimeout(function () {
             loader.classList.add("done");
+            document.dispatchEvent(new Event("loader:done"));
             setTimeout(function () { loader.remove(); }, 700);
           }, 600);
         });
@@ -534,6 +535,152 @@
           }
         }
       });
+    }
+  });
+})();
+
+// =========================================================
+// MOTION — hero intro, word-by-word headings, magnetic
+// buttons, image wipes and scroll parallax.
+// Runs after the main setup above (so project cards exist).
+// Skipped entirely for visitors who prefer reduced motion.
+// =========================================================
+(function () {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const root = document.documentElement;
+    root.classList.add("motion");
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+
+    // ----- Split a heading into masked words that slide up -----
+    // Plain text is split per word; inline elements (like the gold
+    // .gradient-text span) move as one piece so their gradient survives.
+    function splitWords(el) {
+      if (el.dataset.split) return;
+      el.dataset.split = "1";
+      const label = el.textContent.replace(/\s+/g, " ").trim();
+      const pieces = [];
+      Array.prototype.slice.call(el.childNodes).forEach(function (node) {
+        if (node.nodeType === 3) {
+          node.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) pieces.push(document.createTextNode(" "));
+            else pieces.push(part);
+          });
+        } else if (node.nodeType === 1) {
+          pieces.push(node);
+        }
+      });
+      el.textContent = "";
+      let i = 0;
+      pieces.forEach(function (p) {
+        if (p.nodeType === 3) { el.appendChild(p); return; }
+        const mask = document.createElement("span");
+        mask.className = "w";
+        mask.setAttribute("aria-hidden", "true");
+        const inner = document.createElement("span");
+        inner.className = "wi";
+        inner.style.setProperty("--wi", i++);
+        if (typeof p === "string") inner.textContent = p;
+        else inner.appendChild(p);
+        mask.appendChild(inner);
+        el.appendChild(mask);
+      });
+      el.setAttribute("aria-label", label);
+    }
+
+    // ----- Hero intro sequence -----
+    const heroTitle = document.querySelector(".hero-title");
+    if (heroTitle) splitWords(heroTitle);
+    function playIntro() {
+      root.classList.add("intro-play");
+    }
+    if (document.querySelector(".page-loader")) {
+      document.addEventListener("loader:done", playIntro, { once: true });
+      setTimeout(playIntro, 4000); // safety net
+    } else {
+      requestAnimationFrame(function () { requestAnimationFrame(playIntro); });
+    }
+
+    // ----- Section headings: words rise when scrolled into view -----
+    const headings = Array.prototype.filter.call(
+      document.querySelectorAll("main h2, main h1:not(.hero-title)"),
+      function (h) {
+        return !h.classList.contains("gradient-text") && !h.closest(".hero");
+      }
+    );
+    headings.forEach(function (h) {
+      splitWords(h);
+      h.classList.add("split-heading");
+    });
+
+    // ----- Image wipes: project screenshots + about photos -----
+    // The wipe is clipped shut, and Chrome treats a fully clipped element as
+    // never intersecting, so we watch its parent and flag the image from there.
+    const wipes = document.querySelectorAll(".work-image");
+    wipes.forEach(function (w) { w.classList.add("wipe"); });
+
+    const inView = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            const t = entry.target;
+            (t._wipe || t).classList.add("in");
+            inView.unobserve(t);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" }
+    );
+    headings.forEach(function (h) { inView.observe(h); });
+    wipes.forEach(function (w) {
+      const watch = w.parentElement || w;
+      watch._wipe = w;
+      inView.observe(watch);
+    });
+
+    // ----- Magnetic buttons (pull gently toward the cursor) -----
+    if (finePointer) {
+      document
+        .querySelectorAll(".btn-branding, .btn-branding-outline, .nav-cv, .theme-toggle, .hero-meta a, .social-links a")
+        .forEach(function (btn) {
+          btn.classList.add("magnetic");
+          btn.addEventListener("mousemove", function (e) {
+            const r = btn.getBoundingClientRect();
+            const x = (e.clientX - r.left - r.width / 2) * 0.25;
+            const y = (e.clientY - r.top - r.height / 2) * 0.35;
+            btn.style.translate = x.toFixed(1) + "px " + y.toFixed(1) + "px";
+          });
+          btn.addEventListener("mouseleave", function () {
+            btn.style.translate = "0px 0px";
+          });
+        });
+    }
+
+    // ----- Scroll parallax: hero photo drifts, copy lifts away -----
+    const layers = [
+      { el: document.querySelector(".hero-visual"), speed: -0.12 },
+      { el: document.querySelector(".hero-copy"), speed: 0.08 },
+    ].filter(function (l) { return l.el; });
+    if (layers.length) {
+      let ticking = false;
+      function parallax() {
+        const y = window.scrollY;
+        if (y < window.innerHeight * 1.2) {
+          layers.forEach(function (l) {
+            l.el.style.translate = "0 " + (y * l.speed).toFixed(1) + "px";
+          });
+        }
+        ticking = false;
+      }
+      window.addEventListener(
+        "scroll",
+        function () {
+          if (!ticking) { ticking = true; requestAnimationFrame(parallax); }
+        },
+        { passive: true }
+      );
     }
   });
 })();
