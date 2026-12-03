@@ -240,24 +240,6 @@
 .rf-find a { color: #9299a3; font-size: 1.1rem; transition: color 0.3s ease, translate 0.35s var(--rf-ease); }
 .rf-find a:hover { color: var(--branding-color); }
 
-/* Pressure text (variable font reacting to the cursor) */
-.rf-pressure {
-  position: relative;
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-family: "Roboto Flex", var(--heading-font-family);
-  text-transform: uppercase;
-  line-height: 1;
-  color: var(--text-color);
-  user-select: none;
-  white-space: nowrap;
-}
-.rf-pressure span { display: inline-block; font-variation-settings: "wght" 400, "wdth" 100; }
-.rf-pressure .rf-gold-char { color: var(--branding-color); }
-.hero-pressure { height: 100px; max-width: 550px; margin-top: 0.75rem; }
-@media (min-width: 640px) { .hero-pressure { height: 125px; } }
 
 /* Code-window card */
 .hero-visual { position: relative; width: 100%; max-width: 510px; margin: 0 auto; }
@@ -915,7 +897,6 @@ textarea.rf-input { resize: none; }
    MOTION hooks for the new hero (script.js adds .motion)
    ========================================================= */
 .motion .hero-badge,
-.motion .rf-hero .hero-pressure,
 .motion .rf-find {
   opacity: 0;
   translate: 0 24px;
@@ -928,11 +909,9 @@ textarea.rf-input { resize: none; }
   transition: opacity 1s ease 0.5s, translate 1.2s var(--rf-ease) 0.5s, scale 1.2s var(--rf-ease) 0.5s;
 }
 .motion.intro-play .hero-badge,
-.motion.intro-play .rf-hero .hero-pressure,
 .motion.intro-play .rf-find { opacity: 1; translate: 0 0; }
 .motion.intro-play .hero-window { opacity: 1; translate: 0 0; scale: 1; }
 .motion.intro-play .hero-badge { transition-delay: 0.05s; }
-.motion.intro-play .rf-hero .hero-pressure { transition-delay: 0.6s; }
 .motion.intro-play .rf-find { transition-delay: 1.45s; }
 .motion .rf-code .code-line { opacity: 0; }
 .motion .rf-code .code-line.on { opacity: 1; transition: opacity 0.25s ease; }

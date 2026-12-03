@@ -688,7 +688,7 @@
 
 // =========================================================
 // HOME PAGE WIDGETS + NAV PILL
-// Skills tabs, pressure text, tilt cards, code-window typing,
+// Skills tabs, tilt cards, code-window typing,
 // WhatsApp send, and the sliding gold pill behind the nav links.
 // =========================================================
 (function () {
@@ -843,57 +843,6 @@
         show(0);
       }
     }
-
-    // ----- Pressure text: letters swell as the cursor gets close -----
-    document.querySelectorAll("[data-pressure]").forEach(function (box) {
-      const text = box.getAttribute("data-pressure");
-      box.innerHTML = text.split("").map(function (ch) {
-        return "<span>" + (ch === " " ? "&nbsp;" : ch) + "</span>";
-      }).join("");
-      const spans = Array.prototype.slice.call(box.children);
-      function fit() {
-        const w = box.clientWidth - (parseFloat(getComputedStyle(box).paddingLeft) || 0) * 2;
-        const h = box.clientHeight;
-        box.style.fontSize = Math.min(h * 1.05, w / (spans.length * 0.62)) + "px";
-      }
-      fit();
-      window.addEventListener("resize", fit);
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-
-      if (reduce || !fine) {
-        spans.forEach(function (s) { s.style.fontVariationSettings = '"wght" 700, "wdth" 100'; });
-        return;
-      }
-      const mouse = { x: 0, y: 0 };
-      const cur = { x: 0, y: 0 };
-      function center() {
-        const r = box.getBoundingClientRect();
-        mouse.x = cur.x = r.left + r.width / 2;
-        mouse.y = cur.y = r.top + r.height / 2;
-      }
-      center();
-      window.addEventListener("pointermove", function (e) { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
-      let visible = false;
-      new IntersectionObserver(function (es) {
-        visible = es[0].isIntersecting;
-        if (visible) loop();
-      }).observe(box);
-      function loop() {
-        if (!visible) return;
-        cur.x += (mouse.x - cur.x) / 12;
-        cur.y += (mouse.y - cur.y) / 12;
-        const maxDist = box.getBoundingClientRect().width / 2;
-        spans.forEach(function (s) {
-          const r = s.getBoundingClientRect();
-          const d = Math.hypot(cur.x - (r.left + r.width / 2), cur.y - (r.top + r.height / 2));
-          const t = Math.max(0, 1 - d / maxDist);
-          const wght = Math.round(150 + 750 * t);
-          const wdth = Math.round(40 + 111 * t);
-          s.style.fontVariationSettings = '"wght" ' + wght + ', "wdth" ' + wdth;
-        });
-        requestAnimationFrame(loop);
-      }
-    });
 
     // ----- Tilt cards -----
     if (fine && !reduce) {
