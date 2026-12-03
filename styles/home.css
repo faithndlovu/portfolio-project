@@ -258,15 +258,6 @@
 .rf-pressure .rf-gold-char { color: var(--branding-color); }
 .hero-pressure { height: 100px; max-width: 550px; margin-top: 0.75rem; }
 @media (min-width: 640px) { .hero-pressure { height: 125px; } }
-.rf-pressure-big {
-  height: 150px;
-  max-width: 80rem;
-  margin: 4rem auto 0;
-  padding: 0 1.5rem;
-}
-@media (min-width: 640px) { .rf-pressure-big { height: 190px; } }
-@media (min-width: 768px) { .rf-pressure-big { height: 230px; } }
-@media (min-width: 1024px) { .rf-pressure-big { height: 270px; } }
 
 /* Code-window card */
 .hero-visual { position: relative; width: 100%; max-width: 510px; margin: 0 auto; }

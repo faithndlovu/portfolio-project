@@ -854,12 +854,7 @@
       function fit() {
         const w = box.clientWidth - (parseFloat(getComputedStyle(box).paddingLeft) || 0) * 2;
         const h = box.clientHeight;
-        const big = box.classList.contains("rf-pressure-big");
-        if (big) box.style.height = "";
-        const size = Math.min((big ? box.clientHeight : h) * 1.05, w / (spans.length * 0.62));
-        box.style.fontSize = size + "px";
-        // The big footer word: shrink its box to the letters so there's no empty band
-        if (big) box.style.height = Math.round(size * 1.1) + "px";
+        box.style.fontSize = Math.min(h * 1.05, w / (spans.length * 0.62)) + "px";
       }
       fit();
       window.addEventListener("resize", fit);
