@@ -60,6 +60,38 @@
     window.addEventListener("scroll", updateProgress, { passive: true });
     updateProgress();
 
+    // ===== NAV TEXT-ROLL HOVER (word slides up, gold copy rolls in) =====
+    document.querySelectorAll(".nav-links a:not(.nav-cv)").forEach(function (a) {
+      const label = a.textContent.trim();
+      if (!label || a.querySelector(".roll")) return;
+      a.setAttribute("aria-label", label);
+      a.innerHTML =
+        '<span class="roll" aria-hidden="true"><span class="roll-a">' +
+        label + '</span><span class="roll-b">' + label + "</span></span>";
+    });
+
+    // ===== PAGE LOADER (gold spinning rings, once per session) =====
+    try {
+      if (!sessionStorage.getItem("loaderShown")) {
+        sessionStorage.setItem("loaderShown", "1");
+        const loader = document.createElement("div");
+        loader.className = "page-loader";
+        loader.setAttribute("aria-hidden", "true");
+        loader.innerHTML =
+          '<div class="loader-rings"><span></span><span></span></div>' +
+          '<div class="loader-name">FAITH NDLOVU</div>' +
+          '<div class="loader-sub">LOADING PORTFOLIO</div>' +
+          '<div class="loader-bar"><span></span></div>';
+        document.body.appendChild(loader);
+        window.addEventListener("load", function () {
+          setTimeout(function () {
+            loader.classList.add("done");
+            setTimeout(function () { loader.remove(); }, 700);
+          }, 600);
+        });
+      }
+    } catch (e) {}
+
     // ===== MOBILE NAV TOGGLE =====
     const menuBtn = document.getElementById("menu-toggle");
     const navLinks = document.getElementById("nav-links");
